@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Routine Planner ⚔️</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Exo+2:wght@300;400;600;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ========== HEADER ========== -->
+  <header class="header">
+    <div class="header-left">
+      <h1 class="logo">ROUTINE<span>PLANNER</span></h1>
+      <p class="header-sub">Conquiste sua semana</p>
+    </div>
+    <div class="header-right">
+      <div class="xp-panel">
+        <div class="level-badge">
+          <span class="level-label">LVL</span>
+          <span class="level-num" id="level-num">1</span>
+        </div>
+        <div class="xp-info">
+          <span class="xp-total" id="xp-total">0 XP</span>
+          <div class="xp-bar-wrap">
+            <div class="xp-bar" id="xp-bar"></div>
+          </div>
+          <span class="xp-next" id="xp-next">100 XP para o próximo nível</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========== MAIN ========== -->
+  <main class="main">
+
+    <!-- ---- PAINEL DE METAS ---- -->
+    <section class="goals-section">
+      <div class="section-title">
+        <span class="section-icon">◎</span>
+        <h2>Metas Semanais</h2>
+        <button class="btn-reset-week" id="btn-reset-week">
+          Resetar Semana
+        </button>
+        <button class="btn-edit-goals" id="btn-edit-goals">Editar Metas</button>
+      </div>
+      <div class="goals-grid" id="goals-grid">
+        <!-- preenchido pelo JS -->
+      </div>
+    </section>
+
+    <!-- ---- RESUMO SEMANAL ---- -->
+    <section class="weekly-summary">
+      <div class="summary-card">
+        <span class="summary-icon">✔</span>
+        <span class="summary-num" id="total-done">0</span>
+        <span class="summary-label">Tarefas Concluídas</span>
+      </div>
+      <div class="summary-card">
+        <span class="summary-icon">✦</span>
+        <span class="summary-num" id="total-xp">0</span>
+        <span class="summary-label">XP Total</span>
+      </div>
+      <div class="summary-card">
+        <span class="summary-icon">▲</span>
+        <span class="summary-num" id="streak-count">0</span>
+        <span class="summary-label">Dias Ativos</span>
+      </div>
+    </section>
+
+    <!-- ---- SELETOR DE DIA ---- -->
+    <div class="day-selector">
+      <button class="day-btn active" data-day="segunda">Seg</button>
+      <button class="day-btn" data-day="terca">Ter</button>
+      <button class="day-btn" data-day="quarta">Qua</button>
+      <button class="day-btn" data-day="quinta">Qui</button>
+      <button class="day-btn" data-day="sexta">Sex</button>
+      <button class="day-btn" data-day="sabado">Sáb</button>
+      <button class="day-btn" data-day="domingo">Dom</button>
+    </div>
+
+    <!-- ---- CRONOGRAMA DO DIA ---- -->
+    <section class="schedule-section">
+      <div class="schedule-header">
+        <div class="schedule-title-wrap">
+          <h2 class="schedule-day-name" id="schedule-day-name">Segunda-feira</h2>
+          <div class="daily-progress-wrap">
+            <div class="daily-progress-bar">
+              <div class="daily-progress-fill" id="daily-progress-fill"></div>
+            </div>
+            <span class="daily-progress-label" id="daily-progress-label">0%</span>
+          </div>
+        </div>
+        <button class="btn-add-task" id="btn-add-task">+ Adicionar Tarefa</button>
+      </div>
+      <div class="task-list" id="task-list">
+        <!-- tarefas preenchidas pelo JS -->
+      </div>
+      <div class="empty-state" id="empty-state">
+        <span class="empty-icon">□</span>
+        <p>Nenhuma tarefa para esse dia.<br>Adicione uma para começar!</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========== MODAL: ADICIONAR / EDITAR TAREFA ========== -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modal-title">Nova Tarefa</h3>
+        <button class="modal-close" id="modal-close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Título</label>
+          <input type="text" id="input-titulo" placeholder="Ex: Estudar Cálculo" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Início</label>
+            <input type="time" id="input-inicio" value="07:00" />
+          </div>
+          <div class="form-group">
+            <label>Fim</label>
+            <input type="time" id="input-fim" value="08:00" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Categoria</label>
+          <div class="category-picker" id="category-picker">
+            <button class="cat-btn" data-cat="estudo">[EDU] Estudo</button>
+            <button class="cat-btn" data-cat="academia">[GYM] Academia</button>
+            <button class="cat-btn" data-cat="cs2">[FPS] CS2</button>
+            <button class="cat-btn" data-cat="faculdade">[UNI] Faculdade</button>
+            <button class="cat-btn" data-cat="descanso">[RST] Descanso</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Dia</label>
+          <select id="input-dia">
+            <option value="segunda">Segunda-feira</option>
+            <option value="terca">Terça-feira</option>
+            <option value="quarta">Quarta-feira</option>
+            <option value="quinta">Quinta-feira</option>
+            <option value="sexta">Sexta-feira</option>
+            <option value="sabado">Sábado</option>
+            <option value="domingo">Domingo</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-cancel" id="btn-cancel">Cancelar</button>
+        <button class="btn-save" id="btn-save">Salvar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== MODAL: EDITAR METAS ========== -->
+  <div class="modal-overlay" id="modal-goals-overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Editar Metas Semanais</h3>
+        <button class="modal-close" id="modal-goals-close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>📚 Horas de Estudo (meta)</label>
+          <input type="number" id="goal-estudo" min="0" max="100" placeholder="Ex: 20" />
+        </div>
+        <div class="form-group">
+          <label>🏋️ Treinos na Academia (meta)</label>
+          <input type="number" id="goal-academia" min="0" max="30" placeholder="Ex: 5" />
+        </div>
+        <div class="form-group">
+          <label>🎮 Horas de CS2 (meta)</label>
+          <input type="number" id="goal-cs2" min="0" max="100" placeholder="Ex: 10" />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-cancel" id="btn-goals-cancel">Cancelar</button>
+        <button class="btn-save" id="btn-goals-save">Salvar Metas</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== TOAST DE NOTIFICAÇÃO ========== -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
